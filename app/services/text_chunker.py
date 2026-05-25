@@ -1,9 +1,18 @@
-def chunk_text(text :str, chunk_size: int = 1000):
+def chunk_text(text :str, chunk_size: int = 2500):
   
+  sentences = text.split(". ")
   chunks = []
   
-  for i in range(0, len(text), chunk_size):
-    chunk = text[i : i + chunk_size]
-    chunks.append(chunk)
+  current_chunk = ""
+  
+  for sentence in sentences:
+    if len(current_chunk) + len(sentence) < chunk_size:
+      current_chunk += sentence + ". "
+    else:
+      chunks.append(current_chunk.strip())
+      current_chunk = sentence + ". "
+  
+  if current_chunk:
+    chunks.append(current_chunk.strip())
   
   return chunks
