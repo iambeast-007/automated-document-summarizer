@@ -12,15 +12,13 @@ client = Groq(
 def generate_summary(text: str) -> str:
   
   prompt = f"""
-  You are an AI document summarizer.
-
-  Summarize the following study material clearly in bullet points.
-  Do not ask questions.
-  Do not request clarification.
-  Do not answer MCQs.
-  Only summarize the content.
-
-  Document:
+  Summarize the following content into clean, structured study notes with short headings and concise explanations.
+  Strictly avoid using markdown formatting like:
+  " #, ##, **, or bullet "
+  
+  requirements:
+  - Make the output look like an html page.
+  content:
   {text}
   """
   

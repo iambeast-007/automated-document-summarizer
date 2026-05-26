@@ -1,13 +1,24 @@
 import fitz
 
 def extract_text_from_pdf(pdf_path: str) -> str:
-  document = fitz.open(pdf_path)
-  full_text = ""
   
-  for page in document:
-    full_text += page.get_text()
+  extracted_text = ""
   
-  document.close()
+  with fitz.open(pdf_path) as doc:
+    for page in doc:
+      
+      extracted_text += page.get_text()
   
-  return full_text
+  
+  cleaned_text = extracted_text.strip()
+  
+  # Heuristic scanned PDF detection
+  is_scanned = (
+    len(cleaned_text) < 10
+  )
+  
+  return {
+    "text": cleaned_text,
+    "is_scanned": is_scanned
+  }
 
