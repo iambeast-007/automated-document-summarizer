@@ -65,8 +65,6 @@ if uploaded_file is not None:
 
         final_summary = "\n".join(all_summaries)
     
-    st.success(f"Summary generated in {end_time - start_time:.2f} seconds!")
-    st.write("## Document Summary")
 
     # ==============================================================================
     # Clean up the summary by removing markdown code block markers and HTML comments
@@ -81,6 +79,9 @@ if uploaded_file is not None:
     )
     
     end_time = time.time()
+    
+    st.success(f"Summary generated in {end_time - start_time:.2f} seconds!")
+    st.write("## Document Summary")
     
     # ======================================================================
     # Render the summary inside a styled container with a dark background
